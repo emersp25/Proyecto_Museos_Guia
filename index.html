@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proyecto Museos — Guía de Trabajo</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ═══════════════════ HERO ═══════════════════ -->
+  <header class="hero">
+    <div class="hero-ornament top-left">&#10022;</div>
+    <div class="hero-ornament top-right">&#10022;</div>
+    <div class="hero-arch"></div>
+    <div class="hero-content">
+      <p class="hero-badge">&#127963; Colegio Elim &nbsp;·&nbsp; Computación &nbsp;·&nbsp; Diversificado</p>
+      <h1 class="hero-title">Sistema de Turismo</h1>
+      <h2 class="hero-subtitle">Museos de Antigua Guatemala</h2>
+      <p class="hero-lead">Proyecto integrador que combina <strong>bases de datos planas</strong>, <strong>funciones de Excel</strong> y <strong>automatización con macros</strong> para crear un sistema real de taquilla y análisis de visitantes.</p>
+    </div>
+    <div class="hero-ornament bottom-left">&#10022;</div>
+    <div class="hero-ornament bottom-right">&#10022;</div>
+  </header>
+
+  <!-- ═══════════════════ NAV TABS ═══════════════════ -->
+  <nav class="tab-nav" id="tabNav">
+    <div class="hero-chips-wrap">
+      <div class="hero-meta">
+        <span class="meta-chip">&#128196; Formato: <strong>.xlsm</strong></span>
+        <span class="meta-chip">&#128100; Individual</span>
+        <span class="meta-chip">&#11088; Valor: <strong>20 pts</strong></span>
+      </div>
+    </div>
+    <div class="tab-nav-inner">
+      <button class="tab-btn active" data-tab="contexto">
+        <span class="tab-icon">&#128218;</span>
+        <span class="tab-label">Contexto</span>
+      </button>
+      <button class="tab-btn" data-tab="estructura">
+        <span class="tab-icon">&#128196;</span>
+        <span class="tab-label">Estructura</span>
+      </button>
+      <button class="tab-btn" data-tab="parte1">
+        <span class="tab-icon">&#128202;</span>
+        <span class="tab-label">Parte 1</span>
+        <span class="tab-sub">Datos &amp; BD</span>
+      </button>
+      <button class="tab-btn" data-tab="parte2">
+        <span class="tab-icon">&#9889;</span>
+        <span class="tab-label">Parte 2</span>
+        <span class="tab-sub">Taquilla &amp; Macros</span>
+      </button>
+      <button class="tab-btn" data-tab="parte3">
+        <span class="tab-icon">&#128201;</span>
+        <span class="tab-label">Parte 3</span>
+        <span class="tab-sub">Dashboard</span>
+      </button>
+      <button class="tab-btn" data-tab="checklist">
+        <span class="tab-icon">&#9989;</span>
+        <span class="tab-label">Checklist</span>
+      </button>
+      <button class="tab-btn" data-tab="rubrica">
+        <span class="tab-icon">&#128203;</span>
+        <span class="tab-label">Rúbrica</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════ MAIN ═══════════════════ -->
+  <main class="main-content">
+
+    <!-- ─── TAB: CONTEXTO ─── -->
+    <section class="tab-panel active" id="tab-contexto">
+      <div class="section-header">
+        <div class="section-icon">&#127963;</div>
+        <div>
+          <h2 class="section-title">Contexto del Proyecto</h2>
+          <p class="section-desc">Tu misión como analista de datos del Ministerio de Cultura</p>
+        </div>
+      </div>
+
+      <div class="story-card">
+        <div class="story-quote">&#10077;</div>
+        <p class="story-text">Durante la <strong>gira de campo a la Antigua Guatemala</strong>, fuiste contratado por el <strong>Ministerio de Cultura y Deportes</strong> como analista de datos. Tu misión es diseñar un sistema completo en Excel que permita a los taquilleros registrar en tiempo real a los turistas que ingresan a los museos, y que al mismo tiempo genere estadísticas automáticas para los directores.</p>
+        <p class="story-text">Este proyecto integra todo lo que hemos trabajado en clase: <em>bases de datos planas, funciones de Excel y automatización con macros</em>. No es un ejercicio ficticio — usarás información real de tu gira.</p>
+      </div>
+
+      <div class="alert-card alert-warning">
+        <span class="alert-icon">&#9888;</span>
+        <div>
+          <p class="alert-title">Reglas Importantes</p>
+          <ul class="alert-list">
+            <li>El archivo <strong>DEBE guardarse como .xlsm</strong>. Si lo guardas como .xlsx, las macros se eliminarán automáticamente.</li>
+            <li><strong>NINGÚN valor del DASHBOARD</strong> puede escribirse a mano. Todo debe calcularse con fórmulas.</li>
+            <li>Los 20 registros deben ingresarse <strong>USANDO el formulario</strong> (botón REGISTRAR), no copiando y pegando directamente en BD_VISITANTES.</li>
+            <li>Nombre del archivo exacto: <code>Clave_Apellido_Nombre_Grado_ProyectoMuseos.xlsm</code></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="museums-grid">
+        <h3 class="grid-heading">&#127963; Algunos Museos de Tu Gira</h3>
+        <div class="museum-cards">
+          <div class="museum-card">
+            <div class="museum-icon" style="background:#8B4513">&#127963;</div>
+            <div class="museum-info">
+              <p class="museum-id">M-001</p>
+              <p class="museum-name">MUNAG</p>
+              <p class="museum-loc">Calle del Arco, Antigua</p>
+              <span class="museum-type">Historia</span>
+            </div>
+          </div>
+          <div class="museum-card">
+            <div class="museum-icon" style="background:#1a6e5e">&#128142;</div>
+            <div class="museum-info">
+              <p class="museum-id">M-002</p>
+              <p class="museum-name">Museo del Jade</p>
+              <p class="museum-loc">5a Calle Ote. #10</p>
+              <span class="museum-type">Arte Pre-hispánico</span>
+            </div>
+          </div>
+          <div class="museum-card">
+            <div class="museum-icon" style="background:#6B3A2A">&#127851;</div>
+            <div class="museum-info">
+              <p class="museum-id">M-003</p>
+              <p class="museum-name">ChocoMuseo</p>
+              <p class="museum-loc">4a Calle Ote. #14</p>
+              <span class="museum-type">Gastronomía</span>
+            </div>
+          </div>
+          <div class="museum-card">
+            <div class="museum-icon" style="background:#2E7D32">&#127748;</div>
+            <div class="museum-info">
+              <p class="museum-id">M-004</p>
+              <p class="museum-name">Cerro de la Cruz</p>
+              <p class="museum-loc">Norte de Antigua Guatemala</p>
+              <span class="museum-type">Mirador</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── TAB: ESTRUCTURA ─── -->
+    <section class="tab-panel" id="tab-estructura">
+      <div class="section-header">
+        <div class="section-icon">&#128196;</div>
+        <div>
+          <h2 class="section-title">Estructura del Archivo</h2>
+          <p class="section-desc">Tu libro Excel tendrá 4 hojas, cada una con un rol específico</p>
+        </div>
+      </div>
+
+      <div class="sheets-flow">
+        <div class="sheet-card sheet-datos">
+          <div class="sheet-num">1</div>
+          <div class="sheet-body">
+            <div class="sheet-icon">&#128202;</div>
+            <h3 class="sheet-name">DATOS</h3>
+            <p class="sheet-role">Catálogos de museos, tarifas y métodos de pago.</p>
+            <p class="sheet-detail">Fuente de datos para validaciones y BUSCARV. No se ingresarán datos aquí durante el uso del sistema — es solo el catálogo.</p>
+            <div class="sheet-tags">
+              <span class="stag">TablaMuseos</span>
+              <span class="stag">TablaPrecios</span>
+              <span class="stag">MetodosPago</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flow-arrow">&#8250;</div>
+
+        <div class="sheet-card sheet-bd">
+          <div class="sheet-num">2</div>
+          <div class="sheet-body">
+            <div class="sheet-icon">&#128450;</div>
+            <h3 class="sheet-name">BD_VISITANTES</h3>
+            <p class="sheet-role">Base de datos plana.</p>
+            <p class="sheet-detail">Recibe cada registro que el taquillero ingresa desde el formulario. Debe ser una <strong>Tabla Oficial de Excel</strong> con 8 columnas.</p>
+            <div class="sheet-tags">
+              <span class="stag">20+ registros</span>
+              <span class="stag">Auto-incremental</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flow-arrow">&#8250;</div>
+
+        <div class="sheet-card sheet-taquilla">
+          <div class="sheet-num">3</div>
+          <div class="sheet-body">
+            <div class="sheet-icon">&#128073;</div>
+            <h3 class="sheet-name">TAQUILLA</h3>
+            <p class="sheet-role">Formulario de ingreso con macros.</p>
+            <p class="sheet-detail">La interfaz que usa el taquillero cada vez que llega un turista. Debe verse como software profesional, no como hoja de cálculo.</p>
+            <div class="sheet-tags">
+              <span class="stag">REGISTRAR</span>
+              <span class="stag">LIMPIAR</span>
+              <span class="stag">FECHA EXACTA</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flow-arrow">&#8250;</div>
+
+        <div class="sheet-card sheet-dash">
+          <div class="sheet-num">4</div>
+          <div class="sheet-body">
+            <div class="sheet-icon">&#128201;</div>
+            <h3 class="sheet-name">DASHBOARD</h3>
+            <p class="sheet-role">Panel de análisis para gerencia.</p>
+            <p class="sheet-detail">Estadísticas automáticas usando funciones de Excel. Lo verá el Director del Ministerio — sin fórmulas visibles ni valores manuales.</p>
+            <div class="sheet-tags">
+              <span class="stag">CONTARA</span>
+              <span class="stag">SUMAR.SI</span>
+              <span class="stag">PROMEDIO</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mini mockup visual del excel -->
+      <div class="xl-preview-wrap">
+        <div class="xl-preview-header">
+          <span class="xl-filename">ProyectoMuseos_Antigua.xlsm</span>
+          <span class="xl-badge">.xlsm — macros habilitadas</span>
+        </div>
+        <div class="xl-tabs-bar">
+          <button class="xl-tab-btn active" data-sheet="datos">DATOS</button>
+          <button class="xl-tab-btn" data-sheet="bd">BD_VISITANTES</button>
+          <button class="xl-tab-btn" data-sheet="taquilla">TAQUILLA</button>
+          <button class="xl-tab-btn" data-sheet="dash">DASHBOARD</button>
+        </div>
+        <div class="xl-sheet-preview" id="xl-datos">
+          <table class="xl-mini-table">
+            <tr><th class="xl-cn" colspan="4" style="background:#4E342E;color:#fff;">&#127963; CATÁLOGO DE MUSEOS — Antigua Guatemala</th></tr>
+            <tr><th class="xl-ch">ID Museo</th><th class="xl-ch">Nombre del Museo</th><th class="xl-ch">Ubicación</th><th class="xl-ch">Tipo</th></tr>
+            <tr><td class="xl-rn bg-alt">M-001</td><td class="bg-alt fw">MUNAG</td><td class="bg-alt muted">Calle del Arco, Antigua</td><td class="bg-alt muted">Historia</td></tr>
+            <tr><td class="xl-rn">M-002</td><td class="fw">Museo del Jade</td><td class="muted">5a Calle Ote. #10</td><td class="muted">Arte Pre-hispánico</td></tr>
+            <tr><td class="xl-rn bg-alt">M-003</td><td class="bg-alt fw">ChocoMuseo</td><td class="bg-alt muted">4a Calle Ote. #14</td><td class="bg-alt muted">Gastronomía</td></tr>
+            <tr><td class="xl-rn">M-004</td><td class="fw">Museo Armas de Santiago</td><td class="muted">Parque Central S/N</td><td class="muted">Militar</td></tr>
+            <tr><td colspan="4" style="height:8px;background:#f5f5f5"></td></tr>
+            <tr><th class="xl-cn" colspan="2" style="background:#4E342E;color:#fff;">&#128176; TABLA DE TARIFAS</th><td colspan="2"></td></tr>
+            <tr><th class="xl-ch">Tipo</th><th class="xl-ch">Precio (Q)</th><td colspan="2"></td></tr>
+            <tr><td class="bg-g">Nacional</td><td class="bg-g price">Q 30.00</td><td colspan="2"></td></tr>
+            <tr><td>Extranjero</td><td class="price">Q 50.00</td><td colspan="2"></td></tr>
+            <tr><td class="bg-g">Estudiante</td><td class="bg-g price">Q 15.00</td><td colspan="2"></td></tr>
+          </table>
+        </div>
+        <div class="xl-sheet-preview hidden" id="xl-bd">
+          <table class="xl-mini-table">
+            <tr>
+              <th class="xl-ch2">ID Ticket</th><th class="xl-ch2">Fecha y Hora</th><th class="xl-ch2">Nombre Turista</th><th class="xl-ch2">Edad</th><th class="xl-ch2">Museo Visitado</th><th class="xl-ch2">Tipo Visitante</th><th class="xl-ch2">Método Pago</th><th class="xl-ch2">Total Pagado</th>
+            </tr>
+            <tr><td class="tc">1</td><td class="mono">26/04/25 09:15</td><td>García López, Pedro</td><td class="tc">28</td><td>MUNAG</td><td>Nacional</td><td>Efectivo</td><td class="price">Q 30.00</td></tr>
+            <tr class="bg-alt"><td class="tc">2</td><td class="mono">26/04/25 09:32</td><td>Smith, John</td><td class="tc">35</td><td>Museo del Jade</td><td>Extranjero</td><td>Tarjeta</td><td class="price">Q 50.00</td></tr>
+            <tr><td class="tc">3</td><td class="mono">26/04/25 09:58</td><td>Martínez, Ana Sofía</td><td class="tc">17</td><td>ChocoMuseo</td><td>Estudiante</td><td>Efectivo</td><td class="price">Q 15.00</td></tr>
+            <tr class="bg-alt"><td class="tc">4</td><td class="mono">26/04/25 10:15</td><td>Müller, Klaus</td><td class="tc">42</td><td>Museo Armas Stgo.</td><td>Extranjero</td><td>Tarjeta</td><td class="price">Q 50.00</td></tr>
+            <tr><td colspan="8" class="xl-more">… la macro REGISTRAR inserta aquí cada nuevo turista (mínimo 20 filas)</td></tr>
+          </table>
+        </div>
+        <div class="xl-sheet-preview hidden" id="xl-taquilla">
+          <div class="taquilla-preview">
+            <div class="tq-header">
+              <div class="tq-logo">&#127963;</div>
+              <div>
+                <div class="tq-title">SISTEMA DE TAQUILLA — MUSEOS ANTIGUA GUATEMALA</div>
+                <div class="tq-sub">Ministerio de Cultura y Deportes &nbsp;|&nbsp; Registro de Visitantes</div>
+              </div>
+            </div>
+            <div class="tq-accent-bar"></div>
+            <div class="tq-body">
+              <div class="tq-field"><span class="tq-lbl">Nombre del Turista</span><span class="tq-val empty">Escribe el nombre completo...</span></div>
+              <div class="tq-field"><span class="tq-lbl">Edad</span><span class="tq-val empty">Número entero</span></div>
+              <div class="tq-field"><span class="tq-lbl">Museo Visitado</span><span class="tq-val empty">Selecciona ▼ <span class="badge-vd">Lista</span></span></div>
+              <div class="tq-field"><span class="tq-lbl">Tipo de Visitante</span><span class="tq-val empty">Nacional / Extranjero / Estudiante ▼ <span class="badge-vd">Lista</span></span></div>
+              <div class="tq-field"><span class="tq-lbl">Método de Pago</span><span class="tq-val empty">Efectivo / Tarjeta ▼ <span class="badge-vd">Lista</span></span></div>
+              <div class="tq-field"><span class="tq-lbl">Fecha y Hora</span><span class="tq-val empty">Botón FECHA EXACTA → <span class="badge-macro">MACRO</span></span></div>
+              <div class="tq-field full"><span class="tq-lbl">Total Pagado</span><span class="tq-val formula">=BUSCARV([TipoVisitante]; DATOS!$A$10:$B$12; 2; FALSO) <span class="badge-bv">BUSCARV automático</span></span></div>
+              <div class="tq-btns">
+                <button class="tq-btn tq-btn-reg">&#9889; REGISTRAR</button>
+                <button class="tq-btn tq-btn-clr">&#129529; LIMPIAR</button>
+                <button class="tq-btn tq-btn-fecha">&#128336; FECHA EXACTA</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="xl-sheet-preview hidden" id="xl-dash">
+          <div class="dash-preview">
+            <div class="dash-title-bar">DASHBOARD — ANÁLISIS DE LA GIRA</div>
+            <div class="dash-sub">Ministerio de Cultura y Deportes &nbsp;·&nbsp; Antigua Guatemala</div>
+            <div class="kpi-row">
+              <div class="kpi kpi-blue">
+                <div class="kpi-lbl">Total Turistas</div>
+                <div class="kpi-val">247</div>
+                <div class="kpi-fn">=CONTARA(BD_VISITANTES[Nombre Turista])</div>
+              </div>
+              <div class="kpi kpi-green">
+                <div class="kpi-lbl">Ingresos Totales</div>
+                <div class="kpi-val">Q 8,210</div>
+                <div class="kpi-fn">=SUMA(BD_VISITANTES[Total Pagado])</div>
+              </div>
+            </div>
+            <div class="kpi-row">
+              <div class="kpi kpi-amber"><div class="kpi-lbl">Edad Promedio</div><div class="kpi-val">27</div><div class="kpi-fn">=PROMEDIO(…Edad)</div></div>
+              <div class="kpi kpi-teal"><div class="kpi-lbl">Público</div><div class="kpi-val tag-joven">Joven</div><div class="kpi-fn">=SI(PROMEDIO(…Edad)&lt;20; …)</div></div>
+              <div class="kpi kpi-coral"><div class="kpi-lbl">Mayor Edad</div><div class="kpi-val">67</div><div class="kpi-fn">=MAX(…Edad)</div></div>
+              <div class="kpi kpi-purple"><div class="kpi-lbl">Menor Edad</div><div class="kpi-val">12</div><div class="kpi-fn">=MIN(…Edad)</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── TAB: PARTE 1 ─── -->
+    <section class="tab-panel" id="tab-parte1">
+      <div class="section-header">
+        <div class="section-icon">&#128202;</div>
+        <div>
+          <h2 class="section-title">Parte 1 — Catálogos y Base de Datos</h2>
+          <p class="section-desc">Estructura plana: la base de todo el sistema</p>
+        </div>
+      </div>
+
+      <div class="part-subsection">
+        <h3 class="subsection-title"><span class="ss-num">A</span> Hoja DATOS — Tus Catálogos</h3>
+        <p class="subsection-desc">Esta hoja contiene la información base. <strong>No se ingresarán datos aquí manualmente durante el uso del sistema</strong> — es solo el catálogo que alimenta los formularios y las funciones BUSCARV.</p>
+
+        <div class="tables-guide">
+          <div class="guide-card">
+            <div class="guide-card-header" style="background:#4E342E">&#127963; Catálogo de Museos</div>
+            <div class="guide-card-body">
+              <p class="guide-cols"><strong>Columnas:</strong> ID Museo │ Nombre del Museo │ Ubicación</p>
+              <p class="guide-note">Al menos <strong>4 museos reales</strong> de tu gira (MUNAG, Museo del Jade, ChocoMuseo, Museo Armas de Santiago…)</p>
+              <div class="tip-box">&#128161; Nombra el rango: <code>TablaMuseos</code></div>
+            </div>
+          </div>
+          <div class="guide-card">
+            <div class="guide-card-header" style="background:#1B5E20">&#128176; Tabla de Tarifas</div>
+            <div class="guide-card-body">
+              <p class="guide-cols"><strong>Columnas:</strong> Tipo de Visitante │ Precio (Q)</p>
+              <p class="guide-note">Nacional / Extranjero / Estudiante con su tarifa asignada</p>
+              <div class="tip-box">&#128161; Nombra el rango: <code>TablaPrecios</code></div>
+            </div>
+          </div>
+          <div class="guide-card">
+            <div class="guide-card-header" style="background:#37474F">&#128179; Métodos de Pago</div>
+            <div class="guide-card-body">
+              <p class="guide-cols"><strong>Columna:</strong> Método</p>
+              <p class="guide-note">Efectivo │ Tarjeta</p>
+              <div class="tip-box">&#128161; Nombra el rango: <code>MetodosPago</code></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="part-subsection">
+        <h3 class="subsection-title"><span class="ss-num">B</span> Hoja BD_VISITANTES — Base de Datos Plana</h3>
+        <p class="subsection-desc">Crea una <strong>Tabla Oficial de Excel</strong> (Insertar → Tabla) con los siguientes 8 encabezados. La tabla debe estar formateada para que cada nueva fila se integre automáticamente al diseño.</p>
+
+        <div class="cols-grid">
+          <div class="col-card">
+            <div class="col-letter">A</div>
+            <div class="col-info">
+              <p class="col-name">ID Ticket</p>
+              <p class="col-desc">Número <strong>auto-incremental</strong> (1, 2, 3…). La macro lo calcula sola.</p>
+            </div>
+          </div>
+          <div class="col-card">
+            <div class="col-letter">B</div>
+            <div class="col-info">
+              <p class="col-name">Fecha y Hora</p>
+              <p class="col-desc">Se llena con la macro FECHA EXACTA <code>=AHORA()</code></p>
+            </div>
+          </div>
+          <div class="col-card">
+            <div class="col-letter">C</div>
+            <div class="col-info">
+              <p class="col-name">Nombre Turista</p>
+              <p class="col-desc">Nombre completo del visitante.</p>
+            </div>
+          </div>
+          <div class="col-card">
+            <div class="col-letter">D</div>
+            <div class="col-info">
+              <p class="col-name">Edad</p>
+              <p class="col-desc">Número entero.</p>
+            </div>
+          </div>
+          <div class="col-card">
+            <div class="col-letter">E</div>
+            <div class="col-info">
+              <p class="col-name">Museo Visitado</p>
+              <p class="col-desc">Seleccionado desde lista del catálogo.</p>
+            </div>
+          </div>
+          <div class="col-card">
+            <div class="col-letter">F</div>
+            <div class="col-info">
+              <p class="col-name">Tipo Visitante</p>
+              <p class="col-desc">Nacional / Extranjero / Estudiante.</p>
+            </div>
+          </div>
+          <div class="col-card">
+            <div class="col-letter">G</div>
+            <div class="col-info">
+              <p class="col-name">Método de Pago</p>
+              <p class="col-desc">Efectivo / Tarjeta.</p>
+            </div>
+          </div>
+          <div class="col-card">
+            <div class="col-letter">H</div>
+            <div class="col-info">
+              <p class="col-name">Total Pagado</p>
+              <p class="col-desc">Calculado por BUSCARV en el formulario. La macro lo copia.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="alert-card alert-info" style="margin-top:1.5rem">
+          <span class="alert-icon">&#9888;</span>
+          <div>
+            <p class="alert-title">Trabajo de campo</p>
+            <p>Debes ingresar al menos <strong>20 registros reales</strong> usando tu formulario de TAQUILLA (no manualmente). Los registros deben tener variedad: distintos museos, tipos de visitante y métodos de pago para que el DASHBOARD tenga datos significativos.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── TAB: PARTE 2 ─── -->
+    <section class="tab-panel" id="tab-parte2">
+      <div class="section-header">
+        <div class="section-icon">&#9889;</div>
+        <div>
+          <h2 class="section-title">Parte 2 — El Formulario</h2>
+          <p class="section-desc">Macros y Validaciones: la interfaz del taquillero</p>
+        </div>
+      </div>
+
+      <div class="part-subsection">
+        <h3 class="subsection-title"><span class="ss-num">A</span> Diseño de la Hoja TAQUILLA</h3>
+        <p class="subsection-desc">El formulario es la interfaz principal. Debe verse como <strong>software profesional</strong>, no como una hoja de cálculo.</p>
+
+        <div class="steps-list">
+          <div class="step-item">
+            <div class="step-num">1</div>
+            <div class="step-body">
+              <p class="step-title">Desactiva Líneas de Cuadrícula</p>
+              <p class="step-desc">Vista → desactiva <strong>Líneas de cuadrícula</strong> para toda la hoja.</p>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">2</div>
+            <div class="step-body">
+              <p class="step-title">Encabezado profesional</p>
+              <p class="step-desc">Combina celdas, pon el nombre del museo/sistema, logo, colores institucionales.</p>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">3</div>
+            <div class="step-body">
+              <p class="step-title">Campos de entrada diferenciados</p>
+              <p class="step-desc">Usa celdas diferenciadas (borde, relleno) para cada campo: Nombre, Edad, Museo, Tipo de Visitante, Método de Pago, Fecha y Hora, Total Pagado.</p>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">4</div>
+            <div class="step-body">
+              <p class="step-title">Validación de Datos (Listas desplegables)</p>
+              <p class="step-desc">Selecciona la celda 'Museo Visitado' → <strong>Datos → Validación de Datos → Lista → Fuente</strong>: selecciona el rango de museos en tu hoja DATOS. Repite para 'Tipo de Visitante' y 'Método de Pago'. El taquillero solo podrá seleccionar opciones válidas.</p>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">5</div>
+            <div class="step-body">
+              <p class="step-title">BUSCARV Automático — Total Pagado</p>
+              <p class="step-desc">En la celda 'Total Pagado' escribe:</p>
+              <div class="formula-block"><code>=BUSCARV([celda_TipoVisitante]; DATOS!$A$X:$B$Y; 2; FALSO)</code></div>
+              <p class="step-desc">Esta fórmula buscará el tipo de visitante en tu tabla de tarifas y traerá el precio automáticamente. El taquillero <strong>NUNCA escribe el precio</strong>.</p>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">6</div>
+            <div class="step-body">
+              <p class="step-title">Tres botones en el formulario</p>
+              <p class="step-desc">Insertar → Formas (o Controles de Formulario), dibuja los botones y asígnales la macro correspondiente.</p>
+              <div class="buttons-preview">
+                <span class="prev-btn prev-reg">&#9889; REGISTRAR</span>
+                <span class="prev-btn prev-clr">&#129529; LIMPIAR</span>
+                <span class="prev-btn prev-fecha">&#128336; FECHA EXACTA</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="part-subsection">
+        <h3 class="subsection-title"><span class="ss-num">B</span> Macros del Sistema</h3>
+
+        <div class="macro-cards">
+          <div class="macro-card">
+            <div class="macro-card-header macro-reg">
+              <span class="macro-icon">&#9889;</span>
+              <div>
+                <p class="macro-name">MACRO 1: REGISTRAR</p>
+                <p class="macro-desc">Copia los datos del formulario e inserta una nueva fila en BD_VISITANTES</p>
+              </div>
+            </div>
+            <div class="macro-steps">
+              <div class="mstep"><span class="mstep-n">1</span> Antes de grabar: llena el formulario con un registro de prueba.</div>
+              <div class="mstep"><span class="mstep-n">2</span> <strong>Desarrollador → Grabar Macro → Nombre: MacroRegistrar</strong></div>
+              <div class="mstep"><span class="mstep-n">3</span><span>Selecciona cada celda del formulario, cópiala (Ctrl+C) y pégala como <strong>Valor</strong> en la columna correspondiente de BD_VISITANTES en la primera fila vacía.</span></div>
+              <div class="mstep"><span class="mstep-n">4</span><span>Para el ID Ticket usa: <div class="formula-block"><code>=CONTARA(BD_VISITANTES[Nombre Turista])+1</code></div></span></div>
+              <div class="mstep"><span class="mstep-n">5</span> Detén la grabación. Asigna la macro al botón [REGISTRAR].</div>
+            </div>
+          </div>
+
+          <div class="macro-card">
+            <div class="macro-card-header macro-clr">
+              <span class="macro-icon">&#129529;</span>
+              <div>
+                <p class="macro-name">MACRO 2: LIMPIAR</p>
+                <p class="macro-desc">Borra los campos de entrada para preparar el siguiente turista</p>
+              </div>
+            </div>
+            <div class="macro-steps">
+              <div class="mstep"><span class="mstep-n">1</span> <strong>Grabar Macro → Nombre: MacroLimpiar</strong></div>
+              <div class="mstep"><span class="mstep-n">2</span> Selecciona <strong>solo</strong> las celdas que el taquillero llena (Nombre, Edad, Museo, Tipo, Método). <em>NO borres Total Pagado (fórmula) ni Fecha.</em></div>
+              <div class="mstep"><span class="mstep-n">3</span> Presiona <kbd>Delete</kbd> para borrar el contenido.</div>
+              <div class="mstep"><span class="mstep-n">4</span> Detén la grabación. Asigna al botón [LIMPIAR].</div>
+            </div>
+          </div>
+
+          <div class="macro-card">
+            <div class="macro-card-header macro-fecha">
+              <span class="macro-icon">&#128336;</span>
+              <div>
+                <p class="macro-name">MACRO 3: FECHA EXACTA</p>
+                <p class="macro-desc">Inserta la fecha y hora exacta como valor fijo</p>
+              </div>
+            </div>
+            <div class="macro-steps">
+              <div class="mstep"><span class="mstep-n">1</span> <strong>Grabar Macro → Nombre: MacroFecha</strong></div>
+              <div class="mstep"><span class="mstep-n">2</span> Haz clic en la celda 'Fecha y Hora' del formulario.</div>
+              <div class="mstep"><span class="mstep-n">3</span> Escribe <code>=AHORA()</code> y presiona Enter.</div>
+              <div class="mstep"><span class="mstep-n">4</span> Regresa a la celda de fecha y haz <strong>Copiar → Pegado Especial → Solo Valores</strong> (esto convierte la fórmula en un valor fijo para que la hora no cambie después).</div>
+              <div class="mstep"><span class="mstep-n">5</span> Detén la grabación. Asigna al botón [FECHA EXACTA].</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── TAB: PARTE 3 ─── -->
+    <section class="tab-panel" id="tab-parte3">
+      <div class="section-header">
+        <div class="section-icon">&#128201;</div>
+        <div>
+          <h2 class="section-title">Parte 3 — Dashboard</h2>
+          <p class="section-desc">Análisis de la Gira con Funciones de Excel</p>
+        </div>
+      </div>
+
+      <div class="alert-card alert-warning">
+        <span class="alert-icon">&#128081;</span>
+        <div>
+          <p class="alert-title">Esta es la hoja que verá el Director del Ministerio</p>
+          <p>Debe ser visualmente atractiva, sin fórmulas visibles ni celdas de entrada. <strong>NINGÚN valor debe estar escrito a mano</strong> — todo calculado con fórmulas que apunten a BD_VISITANTES. Si cambias un registro en la base de datos, el dashboard debe actualizarse solo.</p>
+        </div>
+      </div>
+
+      <div class="functions-grid">
+
+        <div class="fn-card">
+          <div class="fn-header fn-blue">
+            <span class="fn-num">1</span>
+            <div>
+              <p class="fn-name">&#127903; CONTARA / CONTAR.SI</p>
+              <p class="fn-task">Tráfico total de turistas</p>
+            </div>
+          </div>
+          <div class="fn-body">
+            <div class="formula-block"><code>=CONTARA(BD_VISITANTES[Nombre Turista])</code></div>
+            <p class="fn-desc">Cuenta cuántos turistas en total ingresaron al sistema. Muestra este número en un <strong>cuadro destacado</strong> (el más grande del dashboard). Complementa con CONTAR.SI para desglosar por tipo de visitante.</p>
+          </div>
+        </div>
+
+        <div class="fn-card">
+          <div class="fn-header fn-green">
+            <span class="fn-num">2</span>
+            <div>
+              <p class="fn-name">&#128176; SUMA</p>
+              <p class="fn-task">Ingresos totales de la gira</p>
+            </div>
+          </div>
+          <div class="fn-body">
+            <div class="formula-block"><code>=SUMA(BD_VISITANTES[Total Pagado])</code></div>
+            <p class="fn-desc">Suma todos los valores de la columna 'Total Pagado'. Presenta el resultado en <strong>formato moneda (Q)</strong> con un cuadro de color llamativo. Este es el indicador financiero principal.</p>
+          </div>
+        </div>
+
+        <div class="fn-card">
+          <div class="fn-header fn-teal">
+            <span class="fn-num">3</span>
+            <div>
+              <p class="fn-name">&#127963; CONTAR.SI</p>
+              <p class="fn-task">Visitantes por museo</p>
+            </div>
+          </div>
+          <div class="fn-body">
+            <div class="formula-block"><code>=CONTAR.SI(BD_VISITANTES[Museo Visitado]; [NombreMuseo])</code></div>
+            <p class="fn-desc">Crea una tabla con los 4 museos de tu gira. En la columna contigua, usa CONTAR.SI para determinar cuántos turistas visitó cada uno. ¿Cuál fue el más popular de la gira?</p>
+          </div>
+        </div>
+
+        <div class="fn-card">
+          <div class="fn-header fn-amber">
+            <span class="fn-num">4</span>
+            <div>
+              <p class="fn-name">&#128181; SUMAR.SI</p>
+              <p class="fn-task">Ingresos por museo</p>
+            </div>
+          </div>
+          <div class="fn-body">
+            <div class="formula-block"><code>=SUMAR.SI(BD_VISITANTES[Museo Visitado]; [NombreMuseo]; BD_VISITANTES[Total Pagado])</code></div>
+            <p class="fn-desc">A la par de la tabla anterior, agrega una columna de ingresos por museo usando SUMAR.SI. Compara: ¿el museo más visitado fue también el que más dinero generó?</p>
+          </div>
+        </div>
+
+        <div class="fn-card">
+          <div class="fn-header fn-coral">
+            <span class="fn-num">5</span>
+            <div>
+              <p class="fn-name">&#128202; PROMEDIO / MAX / MIN</p>
+              <p class="fn-task">Análisis de edades de los turistas</p>
+            </div>
+          </div>
+          <div class="fn-body">
+            <div class="formula-block"><code>=PROMEDIO(BD_VISITANTES[Edad])</code><br><code>=MAX(BD_VISITANTES[Edad])</code><br><code>=MIN(BD_VISITANTES[Edad])</code></div>
+            <p class="fn-desc">Crea 3 indicadores separados: Edad Promedio, Visitante de Mayor Edad, Visitante de Menor Edad. Aplica formato <strong>Número, 0 decimales</strong>.</p>
+          </div>
+        </div>
+
+        <div class="fn-card">
+          <div class="fn-header fn-purple">
+            <span class="fn-num">6</span>
+            <div>
+              <p class="fn-name">&#128278; SI</p>
+              <p class="fn-task">Clasificación del público objetivo</p>
+            </div>
+          </div>
+          <div class="fn-body">
+            <div class="formula-block"><code>=SI(PROMEDIO(BD_VISITANTES[Edad])&lt;20; "Público Joven"; "Público Adulto")</code></div>
+            <p class="fn-desc">Crea un indicador que evalúe el promedio de edad. Si es menor a 20 → muestra <span class="tag-joven">'Público Joven'</span> con fondo verde. Si no → <span class="tag-adulto">'Público Adulto'</span> con fondo azul. Usa <strong>Formato Condicional</strong> para cambiar el color automáticamente.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="design-tips">
+        <h3 class="tips-title">&#127912; Tips de Diseño del Dashboard</h3>
+        <div class="tips-grid">
+          <div class="tip-item"><span class="tip-icon">&#10006;</span><span>Desactiva Líneas de cuadrícula. Usa un fondo de color suave para toda la hoja.</span></div>
+          <div class="tip-item"><span class="tip-icon">&#128200;</span><span>Los indicadores principales (turistas totales, ingresos totales) en cuadros <strong>grandes y llamativos</strong>. Los secundarios en cuadros más pequeños.</span></div>
+          <div class="tip-item"><span class="tip-icon">&#127912;</span><span>Colores consistentes: un color por categoría (museos = azul, finanzas = verde, edades = naranja).</span></div>
+          <div class="tip-item"><span class="tip-icon">&#128197;</span><span>Agrega un título principal, la fecha de la gira y el logo del colegio.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── TAB: CHECKLIST ─── -->
+    <section class="tab-panel" id="tab-checklist">
+      <div class="section-header">
+        <div class="section-icon">&#9989;</div>
+        <div>
+          <h2 class="section-title">Lista de Verificación</h2>
+          <p class="section-desc">Marca cada punto antes de entregar tu proyecto</p>
+        </div>
+      </div>
+
+      <div class="checklist-progress-bar">
+        <div class="progress-label">Progreso: <span id="checkCount">0</span> / <span id="checkTotal">0</span></div>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+
+      <div class="checklist-groups">
+
+        <div class="chk-group">
+          <h3 class="chk-group-title">&#128202; Parte 1 — Catálogos y Base de Datos</h3>
+          <label class="chk-item"><input type="checkbox" class="chk-box" /><span>Hoja DATOS con catálogos: 4+ museos, tabla de tarifas, métodos de pago.</span></label>
+          <label class="chk-item"><input type="checkbox" class="chk-box" /><span>Hoja BD_VISITANTES con Tabla oficial de Excel de 8 columnas.</span></label>
+          <label class="chk-item"><input type="checkbox" class="chk-box" /><span>20+ registros ingresados desde el formulario (no manualmente).</span></label>
+        </div>
+
+        <div class="chk-group">
+          <h3 class="chk-group-title">&#9889; Parte 2 — Formulario y Macros</h3>
+          <label class="chk-item"><input type="checkbox" class="chk-box" /><span>Hoja TAQUILLA con diseño profesional (sin cuadrícula, con colores).</span></label>
+          <label class="chk-item"><input type="checkbox" class="chk-box" /><span>Validación de Datos en los 3 campos de selección.</span></label>
+          <label class="chk-item"><input type="checkbox" class="chk-box" /><span>BUSCARV funcionando — el precio cambia al seleccionar tipo de visitante.</span></label>
+          <label class="chk-item"><input type="checkbox" class="chk-box" /><span>Macro REGISTRAR asignada al botón — inserta fila en BD_VISITANTES.</span></label>
+          <label class="chk-item"><input type="checkbox" class="chk-box" /><span>Macro LIMPIAR asignada al botón — borra campos de entrada.</span></label>
+          <label class="chk-item"><input type="checkbox" class="chk-box" /><span>Macro FECHA EXACTA asignada al botón — inserta fecha como valor fijo.</span></label>
+        </div>
+
+        <div class="chk-group">
+          <h3 class="chk-group-title">&#128201; Parte 3 — Dashboard</h3>
+          <label class="chk-item"><input type="checkbox" class="chk-box" /><span>Hoja DASHBOARD con diseño visual atractivo y sin valores manuales.</span></label>
+          <label class="chk-item"><input type="checkbox" class="chk-box" /><span>CONTARA o CONTAR.SI para el total de turistas.</span></label>
+          <label class="chk-item"><input type="checkbox" class="chk-box" /><span>SUMA para ingresos totales.</span></label>
+          <label class="chk-item"><input type="checkbox" class="chk-box" /><span>Tabla de museos con CONTAR.SI por museo.</span></label>
+          <label class="chk-item"><input type="checkbox" class="chk-box" /><span>Columna de ingresos con SUMAR.SI por museo.</span></label>
+          <label class="chk-item"><input type="checkbox" class="chk-box" /><span>3 indicadores de edad: PROMEDIO, MAX, MIN.</span></label>
+          <label class="chk-item"><input type="checkbox" class="chk-box" /><span>Indicador SI con clasificación de público y Formato Condicional.</span></label>
+        </div>
+
+        <div class="chk-group">
+          <h3 class="chk-group-title">&#128190; Entrega</h3>
+          <label class="chk-item"><input type="checkbox" class="chk-box" /><span>Archivo guardado como <strong>.xlsm</strong> (no .xlsx — las macros se perderían).</span></label>
+          <label class="chk-item"><input type="checkbox" class="chk-box" /><span>Nombre del archivo: <code>Clave_Apellido_Nombre_Grado_ProyectoMuseos.xlsm</code></span></label>
+        </div>
+
+      </div>
+
+      <div class="chk-complete-msg hidden" id="checkComplete">
+        <span class="complete-icon">&#127881;</span>
+        <span>¡Lista completa! Tu proyecto está listo para entregar.</span>
+      </div>
+    </section>
+
+    <!-- ─── TAB: RÚBRICA ─── -->
+    <section class="tab-panel" id="tab-rubrica">
+      <div class="section-header">
+        <div class="section-icon">&#128203;</div>
+        <div>
+          <h2 class="section-title">Rúbrica de Evaluación</h2>
+          <p class="section-desc">Criterios con los que el docente evaluará tu proyecto</p>
+        </div>
+      </div>
+
+      <div class="rubric-table-wrap">
+        <table class="rubric-table">
+          <thead>
+            <tr>
+              <th>Criterio</th>
+              <th>¿Qué se evalúa?</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="rubric-section-row">
+              <td colspan="2">&#128202; Parte 1 — Catálogos y Base de Datos</td>
+            </tr>
+            <tr>
+              <td>Hoja DATOS — Catálogos</td>
+              <td>4+ museos reales, tabla de tarifas con 3 tipos, métodos de pago. Diseño organizado.</td>
+            </tr>
+            <tr>
+              <td>Hoja BD_VISITANTES — Tabla</td>
+              <td>Tabla oficial de Excel, 8 columnas correctas, formato adecuado.</td>
+            </tr>
+            <tr>
+              <td>20+ registros ingresados</td>
+              <td>Variedad de museos, tipos de visitante y métodos de pago. Ingresados via formulario.</td>
+            </tr>
+            <tr class="rubric-section-row">
+              <td colspan="2">&#9889; Parte 2 — Formulario y Macros</td>
+            </tr>
+            <tr>
+              <td>Diseño del formulario TAQUILLA</td>
+              <td>Sin cuadrícula, diseño profesional con colores, campos claramente diferenciados.</td>
+            </tr>
+            <tr>
+              <td>Validación de Datos (Listas)</td>
+              <td>Los 3 campos (Museo, Tipo, Método) usan listas vinculadas a DATOS.</td>
+            </tr>
+            <tr>
+              <td>BUSCARV — Precio automático</td>
+              <td>Total Pagado se calcula automáticamente al seleccionar el Tipo de Visitante.</td>
+            </tr>
+            <tr>
+              <td>Macro REGISTRAR</td>
+              <td>Inserta correctamente todos los campos en BD_VISITANTES. El ID es automático.</td>
+            </tr>
+            <tr>
+              <td>Macro LIMPIAR</td>
+              <td>Borra los campos de entrada sin afectar fórmulas ni encabezados.</td>
+            </tr>
+            <tr>
+              <td>Macro FECHA EXACTA</td>
+              <td>Inserta =AHORA() como valor fijo (pegado especial de valor) en la celda de fecha.</td>
+            </tr>
+            <tr class="rubric-section-row">
+              <td colspan="2">&#128201; Parte 3 — Dashboard</td>
+            </tr>
+            <tr>
+              <td>CONTARA / CONTAR.SI — Tráfico</td>
+              <td>Total de turistas y desglose por tipo. Resultado dinámico (fórmula, no valor manual).</td>
+            </tr>
+            <tr>
+              <td>SUMA — Ingresos totales</td>
+              <td>Suma de la columna Total Pagado. Formato moneda Q. Cuadro destacado.</td>
+            </tr>
+            <tr>
+              <td>CONTAR.SI — Por museo</td>
+              <td>Tabla de visitantes por museo. Fórmula correcta y dinámica para cada museo.</td>
+            </tr>
+            <tr>
+              <td>SUMAR.SI — Ingresos por museo</td>
+              <td>Ingresos por cada museo. Fórmula correcta a la par de la tabla de visitas.</td>
+            </tr>
+            <tr>
+              <td>PROMEDIO / MAX / MIN — Edades</td>
+              <td>Los 3 indicadores correctos referenciando la columna Edad de BD_VISITANTES.</td>
+            </tr>
+            <tr>
+              <td>SI — Clasificación de público</td>
+              <td>Evalúa el promedio de edad y muestra texto correcto. Formato condicional de color.</td>
+            </tr>
+            <tr>
+              <td>Diseño visual del Dashboard</td>
+              <td>Sin cuadrícula, colores consistentes, indicadores diferenciados, título y fecha.</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr class="rubric-total-row">
+              <td colspan="2">NOTA FINAL DEL PROYECTO</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═══════════════════ FOOTER ═══════════════════ -->
+  <footer class="footer">
+    <div class="footer-ornament">&#10022; &#10022; &#10022;</div>
+    <p class="footer-title">Proyecto Integrador — Sistema de Turismo</p>
+    <p class="footer-sub">DIVERSIFICADO &nbsp;·&nbsp; Prof. Emerson Sec&nbsp;·&nbsp; Colegio Elim</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
